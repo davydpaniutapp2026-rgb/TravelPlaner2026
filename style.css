@@ -158,6 +158,12 @@ body {
   margin-bottom: 10px;
 }
 
+.field-error {
+  margin: 6px 0 0 14px;
+  font-size: 0.85rem;
+  color: #c62828;
+}
+
 .label-icon {
   width: 20px;
   height: 20px;
@@ -209,6 +215,10 @@ input.pill-control {
 .pill-control:invalid,
 .pill-control::placeholder {
   color: var(--text-muted);
+}
+
+.pill-control.is-invalid {
+  border-color: #c62828;
 }
 
 /* Розділювач */
