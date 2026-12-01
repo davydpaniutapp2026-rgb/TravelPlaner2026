@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       localStorage.setItem(FAVORITES_KEY, JSON.stringify(favs));
     } catch (e) {
-      console.warn("Не вдалося зберегти улюблене:", e);
+      console.warn("Не вдалося зберегти улюблені місця:", e);
     }
   }
 
@@ -204,13 +204,16 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("totalCost").textContent = formatMoney(calc.total, currency);
 
     const balanceBar = document.getElementById("balanceBar");
-    const balanceSpan = balanceBar.querySelector("span");
+    const balanceLabel = document.getElementById("balanceLabel");
+    const remainingBudget = document.getElementById("remainingBudget");
     if (calc.enough) {
       balanceBar.classList.remove("deficit");
-      balanceSpan.innerHTML = `Залишок бюджету: <span id="remainingBudget">${formatMoney(calc.difference, currency)}</span>`;
+      balanceLabel.textContent = "Залишок бюджету:";
+      remainingBudget.textContent = formatMoney(calc.difference, currency);
     } else {
       balanceBar.classList.add("deficit");
-      balanceSpan.innerHTML = `Нестача бюджету: <span id="remainingBudget">-${formatMoney(calc.difference, currency)}</span>`;
+      balanceLabel.textContent = "Нестача бюджету:";
+      remainingBudget.textContent = `-${formatMoney(calc.difference, currency)}`;
     }
 
     // Генерація карток днів маршруту
