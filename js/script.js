@@ -1,4 +1,3 @@
-/* eslint-env browser */
 // script.js — логіка інтерфейсу, формування маршруту та збереження у localStorage
 
 const CURRENCY_RATES = {
@@ -6,8 +5,6 @@ const CURRENCY_RATES = {
   USD: { rate: 1.08, symbol: "$" },
   UAH: { rate: 45, symbol: "₴" },
 };
-const TYPE_NAMES = { culture: "Культура", active: "Активний", food: "Гастрономія" };
-
 const STORAGE_KEY = "travelPlannerState";
 const FAVORITES_KEY = "travelPlannerFavorites";
 
@@ -97,7 +94,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const idx = favs.indexOf(placeName);
     if (idx === -1) favs.push(placeName);
     else favs.splice(idx, 1);
-    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favs));
+    try {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favs));
+    } catch (e) {
+      console.warn("Не вдалося зберегти улюблені місця:", e);
+    }
   }
 
   function formatMoney(amountEur, currencyCode) {
@@ -199,13 +200,16 @@ document.getElementById("levelCompare").innerHTML = Object.entries(both)
     document.getElementById("totalCost").textContent = formatMoney(calc.total, currency);
 
     const balanceBar = document.getElementById("balanceBar");
-    const balanceSpan = balanceBar.querySelector("span");
+    const balanceLabel = document.getElementById("balanceLabel");
+    const remainingBudget = document.getElementById("remainingBudget");
     if (calc.enough) {
       balanceBar.classList.remove("deficit");
-      balanceSpan.innerHTML = `Залишок бюджету: <span id="remainingBudget">${formatMoney(calc.difference, currency)}</span>`;
+      balanceLabel.textContent = "Залишок бюджету:";
+      remainingBudget.textContent = formatMoney(calc.difference, currency);
     } else {
       balanceBar.classList.add("deficit");
-      balanceSpan.innerHTML = `Нестача бюджету: <span id="remainingBudget">-${formatMoney(calc.difference, currency)}</span>`;
+      balanceLabel.textContent = "Нестача бюджету:";
+      remainingBudget.textContent = `-${formatMoney(calc.difference, currency)}`;
     }
 
     // Генерація карток днів маршруту
