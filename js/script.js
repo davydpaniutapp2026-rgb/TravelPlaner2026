@@ -86,7 +86,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getFavorites() {
     try {
-      return JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+      const favs = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+      return Array.isArray(favs) ? favs : [];
     } catch {
       return [];
     }
@@ -97,7 +98,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const idx = favs.indexOf(placeName);
     if (idx === -1) favs.push(placeName);
     else favs.splice(idx, 1);
-    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favs));
+    try {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favs));
+    } catch (e) {
+      console.warn("Не вдалося зберегти улюблене:", e);
+    }
   }
 
   function formatMoney(amountEur, currencyCode) {
@@ -164,17 +169,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const both = window.calculateBothLevels({
-  city,
-  days,
-  people,
-  selectedPlaces: selectedPlaceNames,
-  budget: budgetInEur,
-});
-const levelNames = { economy: "Економ", comfort: "Комфорт" };
+      city,
+      days,
+      people,
+      selectedPlaces: selectedPlaceNames,
+      budget: budgetInEur,
+    });
+    const levelNames = { economy: "Економ", comfort: "Комфорт" };
 
-document.getElementById("levelCompare").innerHTML = Object.entries(both)
-  .map(
-    ([key, r]) => `
+    document.getElementById("levelCompare").innerHTML = Object.entries(both)
+      .map(
+        ([key, r]) => `
       <div class="level-col ${key === level ? "selected" : ""}">
         <h3>${levelNames[key]}</h3>
         <p>Разом: <strong>${formatMoney(r.total, currency)}</strong></p>
@@ -182,8 +187,8 @@ document.getElementById("levelCompare").innerHTML = Object.entries(both)
           ${r.enough ? "Вкладаєтесь, залишок" : "Перевищено на"}: ${formatMoney(r.difference, currency)}
         </p>
       </div>`
-  )
-  .join("");
+      )
+      .join("");
 
     // Деталізація базових витрат
     const [baseStay, baseFood, baseTransport] = data.base[level];
@@ -225,21 +230,21 @@ document.getElementById("levelCompare").innerHTML = Object.entries(both)
       const placesHtml =
         dayPlaces.length > 0
           ? dayPlaces
-              .map(
-                (p) =>
-                  `<p><strong>${p.name}</strong> (${p.type}, ★ ${p.rating})</p>`
-              )
-              .join("")
+            .map(
+              (p) =>
+                `<p><strong>${p.name}</strong> (${p.type}, ★ ${p.rating})</p>`
+            )
+            .join("")
           : "<p>Вільний день для прогулянок містом</p>";
 
       const pricesHtml =
         dayPlaces.length > 0
           ? dayPlaces
-              .map(
-                (p) =>
-                  `<span class="price-badge">${p[priceKey] === 0 ? "Безкоштовно" : formatMoney(p[priceKey] * people, currency)}</span>`
-              )
-              .join("")
+            .map(
+              (p) =>
+                `<span class="price-badge">${p[priceKey] === 0 ? "Безкоштовно" : formatMoney(p[priceKey] * people, currency)}</span>`
+            )
+            .join("")
           : `<span class="price-badge">0 ${CURRENCY_RATES[currency].symbol}</span>`;
 
       const primaryName = dayPlaces[0] ? dayPlaces[0].name : `${city} — День ${day}`;
@@ -272,3 +277,49 @@ document.getElementById("levelCompare").innerHTML = Object.entries(both)
     resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
+
+// Показ збережених планів. Якщо їх нема або дані пошкоджені — заглушка.
+// Текст вставляємо через textContent, щоб дані з localStorage не могли вставити HTML.
+function renderSavedPlans() {
+  const list = document.getElementById("savedPlansList");
+  if (!list) return;
+  list.innerHTML = "";
+
+  let plans = [];
+  try {
+    plans = typeof window.loadPlans === "function" ? window.loadPlans() : [];
+  } catch (e) {
+    console.warn("Не вдалося отримати збережені плани:", e);
+  }
+
+  if (!Array.isArray(plans) || plans.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty-plans";
+    empty.textContent = "Збережених планів поки немає";
+    list.appendChild(empty);
+    return;
+  }
+
+  plans.forEach((plan) => {
+    const item = document.createElement("div");
+    item.className = "saved-plan";
+
+    const title = document.createElement("strong");
+    title.textContent = plan.city ? String(plan.city) : "План без назви";
+    item.appendChild(title);
+
+    const details = [];
+    if (plan.days) details.push(`${plan.days} дн.`);
+    if (plan.budget) details.push(`бюджет ${plan.budget}`);
+    if (details.length > 0) {
+      const meta = document.createElement("span");
+      meta.className = "saved-plan__meta";
+      meta.textContent = details.join(", ");
+      item.appendChild(meta);
+    }
+
+    list.appendChild(item);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", renderSavedPlans);

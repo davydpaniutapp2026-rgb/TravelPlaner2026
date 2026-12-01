@@ -14,7 +14,9 @@
 			const raw = localStorage.getItem(PLANS_KEY);
 			if (!raw) return [];
 			const plans = JSON.parse(raw);
-			return Array.isArray(plans) ? plans : [];
+			if (!Array.isArray(plans)) return [];
+			// Відкидаємо сміття в масиві: залишаємо лише об'єкти (не null, не числа, не рядки).
+			return plans.filter((p) => p && typeof p === "object");
 		} catch (e) {
 			console.warn("loadPlans: не вдалося прочитати плани:", e);
 			return [];
