@@ -506,7 +506,7 @@
 			{
 				"name": "Будайський замок",
 				"type": "culture",
-				"ticket": true,
+				"ticket": false,
 				"price_econ": 0,
 				"price_comf": 22,
 				"rating": 4.7
