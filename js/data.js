@@ -103,7 +103,7 @@ const TRAVEL_DATA = {
       "coef": 0.8,
       "places": [
         { "name": "Будинок парламенту", "type": "culture", "ticket": true, "price_econ": 38, "price_comf": 60, "rating": 4.8 },
-        { "name": "Будайський замок", "type": "culture", "ticket": true, "price_econ": 0, "price_comf": 22, "rating": 4.7 },
+        { "name": "Будайський замок", "type": "culture", "ticket": false, "price_econ": 0, "price_comf": 22, "rating": 4.7 },
         { "name": "Церква Матяша", "type": "culture", "ticket": true, "price_econ": 9, "price_comf": 22, "rating": 4.8 },
         { "name": "Велика синагога на вулиці Дохань", "type": "culture", "ticket": true, "price_econ": 40, "price_comf": 40, "rating": 4.3 },
         { "name": "Центральний ринок", "type": "food", "ticket": false, "price_econ": 15, "price_comf": 25, "rating": 4.5 },
