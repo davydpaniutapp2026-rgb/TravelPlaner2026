@@ -4,7 +4,13 @@
   "description": "Планувальник подорожей: розрахунок вартості та порівняння з бюджетом",
   "private": true,
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "lint": "eslint .",
+    "docs": "jsdoc js -d docs/api"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "jsdoc": "^4.0.0"
   },
   "engines": {
     "node": ">=18"
