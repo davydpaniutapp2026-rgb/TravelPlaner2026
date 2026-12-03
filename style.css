@@ -218,7 +218,7 @@ input.pill-control {
 }
 
 .pill-control.is-invalid {
-  border-color: #c62828;
+  box-shadow: 0 0 0 2px #c62828;
 }
 
 /* Розділювач */
@@ -593,7 +593,22 @@ input.pill-control {
   color: #1a3c30;
   margin-bottom: 8px;
 }
-
+.save-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.save-status { color: #2f6b56; font-weight: 600; }
+.saved-title { font-family: 'Lora', serif; font-weight: 400; color: #1a3c30; margin-bottom: 20px; }
+.saved-list { display: flex; flex-direction: column; gap: 12px; }
+.saved-plan {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+  background-color: #e0eae5; border: 1px solid #c2cdc6; border-radius: 999px;
+  padding: 10px 14px 10px 24px; color: #1e352d;
+}
+.saved-plan__meta { color: var(--text-muted); flex: 1; }
+.saved-plan__btn {
+  border: none; border-radius: 999px; padding: 8px 18px; font-family: inherit;
+  font-size: 0.9rem; cursor: pointer; background-color: var(--primary-green); color: var(--text-light);
+}
+.saved-plan__btn--danger { background-color: #b14e4e; }
+.empty-plans { color: var(--text-muted); }
 .level-col .status.ok { color: #2f6b56; font-weight: 600; }
 .level-col .status.bad { color: #b14e4e; font-weight: 600; }
 
