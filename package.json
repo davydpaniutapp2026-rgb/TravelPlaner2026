@@ -9,7 +9,9 @@
     "docs": "jsdoc js -d docs/api"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "eslint": "^9.0.0",
+    "globals": "^17.15.0",
     "jsdoc": "^4.0.0"
   },
   "engines": {
