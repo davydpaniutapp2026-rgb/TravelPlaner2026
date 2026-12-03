@@ -1,6 +1,3 @@
-/* eslint-env browser */
-// script.js — логіка інтерфейсу, формування маршруту та збереження у localStorage
-
 const CURRENCY_RATES = {
   EUR: { rate: 1, symbol: "€" },
   USD: { rate: 1.08, symbol: "$" },
@@ -26,7 +23,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const data = window.TRAVEL_DATA;
   if (!data || !data.cities) return;
 
-  // 1. Заповнення списку міст із бази даних
   Object.entries(data.cities).forEach(([cityName, cityInfo]) => {
     const option = document.createElement("option");
     option.value = cityName;
@@ -34,7 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
     citySelect.appendChild(option);
   });
 
-  // 2. Перевірка вибору хоча б одного типу відпочинку (TC-08)
   function updateSubmitState() {
     const anyChecked = Array.from(typeCheckboxes).some((cb) => cb.checked);
     submitBtn.disabled = !anyChecked;
@@ -42,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
     submitBtn.style.cursor = anyChecked ? "pointer" : "not-allowed";
   }
 
-  // 3. Збереження та відновлення стану форми в localStorage (TC-08)
   function saveFormState() {
     try {
       const state = {
@@ -114,6 +108,23 @@ document.addEventListener("DOMContentLoaded", () => {
   loadFormState();
   updateSubmitState();
 
+  let currentPlan = null;
+  const savePlanBtn = document.getElementById("savePlanBtn");
+  const saveStatus = document.getElementById("saveStatus");
+
+  savePlanBtn.addEventListener("click", () => {
+    if (!currentPlan || typeof window.savePlan !== "function") return;
+    const saved = window.savePlan({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      city: currentPlan.city,
+      days: currentPlan.days,
+      budget: currentPlan.budget,
+      result: currentPlan,
+    });
+    saveStatus.textContent = saved ? "План збережено" : "Не вдалося зберегти план";
+    if (saved) renderSavedPlans();
+  });
+
   [citySelect, daysSelect, budgetInput, peopleSelect, levelSelect, currencySelect].forEach((el) => {
     el.addEventListener("change", saveFormState);
     el.addEventListener("input", saveFormState);
@@ -126,9 +137,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. Обробка створення плану
   tripForm.addEventListener("submit", (e) => {
     e.preventDefault();
+
+    if (typeof validateInput === "function") {
+      const validation = validateInput();
+      if (!validation.valid) {
+        validation.firstInvalid.focus();
+        return;
+      }
+    }
 
     const city = citySelect.value;
     const days = Number(daysSelect.value);
@@ -144,17 +162,14 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Конвертуємо бюджет користувача в EUR для розрахунків
     const { rate } = CURRENCY_RATES[currency] || CURRENCY_RATES.EUR;
     const budgetInEur = rawBudget / rate;
 
-    // Підбираємо місця за обраними типами (сортуємо за рейтингом)
     const cityInfo = data.cities[city];
     const matchingPlaces = cityInfo.places
       .filter((p) => selectedTypes.includes(p.type))
       .sort((a, b) => b.rating - a.rating);
 
-    // Розподіляємо місця по днях (по 1–2 локації на день)
     const maxPlaces = Math.min(matchingPlaces.length, days * 2);
     const chosenPlaces = matchingPlaces.slice(0, maxPlaces);
     const selectedPlaceNames = chosenPlaces.map((p) => p.name);
@@ -190,7 +205,6 @@ document.addEventListener("DOMContentLoaded", () => {
       )
       .join("");
 
-    // Деталізація базових витрат
     const [baseStay, baseFood, baseTransport] = data.base[level];
     const mult = cityInfo.coef * days * people;
     const stayCostEur = baseStay * mult;
@@ -216,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
       remainingBudget.textContent = `-${formatMoney(calc.difference, currency)}`;
     }
 
-    // Генерація карток днів маршруту
+    
     const itineraryList = document.getElementById("itineraryList");
     itineraryList.innerHTML = "";
     const favorites = getFavorites();
@@ -276,13 +290,21 @@ document.addEventListener("DOMContentLoaded", () => {
       itineraryList.appendChild(dayCard);
     }
 
+    currentPlan = {
+      city, days, people, level, currency,
+      budget: rawBudget,
+      types: selectedTypes,
+      total: calc.total,
+      enough: calc.enough,
+      difference: calc.difference,
+    };
+    saveStatus.textContent = "";
+
     resultSection.classList.remove("hidden");
     resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
 
-// Показ збережених планів. Якщо їх нема або дані пошкоджені — заглушка.
-// Текст вставляємо через textContent, щоб дані з localStorage не могли вставити HTML.
 function renderSavedPlans() {
   const list = document.getElementById("savedPlansList");
   if (!list) return;
@@ -304,6 +326,7 @@ function renderSavedPlans() {
   }
 
   plans.forEach((plan) => {
+    const r = plan.result && typeof plan.result === "object" ? plan.result : {};
     const item = document.createElement("div");
     item.className = "saved-plan";
 
@@ -311,18 +334,59 @@ function renderSavedPlans() {
     title.textContent = plan.city ? String(plan.city) : "План без назви";
     item.appendChild(title);
 
+    const symbol = (CURRENCY_RATES[r.currency] || CURRENCY_RATES.EUR).symbol;
     const details = [];
     if (plan.days) details.push(`${plan.days} дн.`);
-    if (plan.budget) details.push(`бюджет ${plan.budget}`);
-    if (details.length > 0) {
-      const meta = document.createElement("span");
-      meta.className = "saved-plan__meta";
-      meta.textContent = details.join(", ");
-      item.appendChild(meta);
-    }
+    if (plan.budget) details.push(`бюджет ${plan.budget} ${symbol}`);
+    const meta = document.createElement("span");
+    meta.className = "saved-plan__meta";
+    meta.textContent = details.join(", ");
+    item.appendChild(meta);
+
+    const loadBtn = document.createElement("button");
+    loadBtn.type = "button";
+    loadBtn.className = "saved-plan__btn";
+    loadBtn.textContent = "Завантажити";
+    loadBtn.addEventListener("click", () => loadPlanIntoForm(plan));
+    item.appendChild(loadBtn);
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "saved-plan__btn saved-plan__btn--danger";
+    delBtn.textContent = "Видалити";
+    delBtn.addEventListener("click", () => {
+      if (typeof window.deletePlan === "function") window.deletePlan(plan.id);
+      renderSavedPlans();
+    });
+    item.appendChild(delBtn);
 
     list.appendChild(item);
   });
+}
+
+function loadPlanIntoForm(plan) {
+  const r = plan.result && typeof plan.result === "object" ? plan.result : {};
+  const setValue = (id, value) => {
+    const el = document.getElementById(id);
+    if (!el || value === undefined || value === null) return;
+    el.value = String(value);
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  setValue("citySelect", plan.city);
+  setValue("daysSelect", plan.days);
+  setValue("budgetInput", plan.budget);
+  setValue("peopleSelect", r.people);
+  setValue("levelSelect", r.level);
+  setValue("currencySelect", r.currency);
+
+  const types = Array.isArray(r.types) ? r.types : [];
+  document.querySelectorAll('input[name="vacationType"]').forEach((cb) => {
+    cb.checked = types.includes(cb.value);
+    cb.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+
+  const form = document.getElementById("tripForm");
+  if (form) form.requestSubmit();
 }
 
 document.addEventListener("DOMContentLoaded", renderSavedPlans);
