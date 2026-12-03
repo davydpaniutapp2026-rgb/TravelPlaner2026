@@ -32,6 +32,6 @@ test("calculateCost: некоректні дані — кидає помилку
   const ok = { city: "Лісабон", days: 2, people: 1, level: "economy", selectedPlaces: [], budget: 300 };
 
   assert.throws(() => calculateCost({ ...ok, days: 0 }), /днів/);
-  assert.throws(() => calculateCost({ ...ok, city: "Рим" }), /Невідоме місто/);
+    assert.throws(() => calculateCost({ ...ok, city: "Мадрид" }), /Невідоме місто/);
   assert.throws(() => calculateCost({ ...ok, selectedPlaces: ["Парк Гуель"] }), /немає в місті/);
 });
