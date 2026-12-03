@@ -158,6 +158,12 @@ body {
   margin-bottom: 10px;
 }
 
+.field-error {
+  margin: 6px 0 0 14px;
+  font-size: 0.85rem;
+  color: #c62828;
+}
+
 .label-icon {
   width: 20px;
   height: 20px;
@@ -209,6 +215,10 @@ input.pill-control {
 .pill-control:invalid,
 .pill-control::placeholder {
   color: var(--text-muted);
+}
+
+.pill-control.is-invalid {
+  border-color: #c62828;
 }
 
 /* Розділювач */
@@ -556,4 +566,37 @@ input.pill-control {
 /* Дефіцит бюджету */
 .balance-bar.deficit {
   background-color: #b14e4e;
+}
+
+/* Порівняння рівнів комфорту */
+.level-compare {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.level-col {
+  background-color: #e0eae5;
+  border: 2px solid #c2cdc6;
+  border-radius: 28px;
+  padding: 18px 22px;
+}
+
+.level-col.selected {
+  border-color: #649688;
+}
+
+.level-col h3 {
+  font-family: 'Lora', serif;
+  font-weight: 500;
+  color: #1a3c30;
+  margin-bottom: 8px;
+}
+
+.level-col .status.ok { color: #2f6b56; font-weight: 600; }
+.level-col .status.bad { color: #b14e4e; font-weight: 600; }
+
+@media (max-width: 820px) {
+  .level-compare { grid-template-columns: 1fr; }
 }
