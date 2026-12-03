@@ -2,9 +2,12 @@ const js = require("@eslint/js");
 const globals = require("globals");
 
 module.exports = [
+  // Не перевіряти згенеровану документацію та залежності
+  { ignores: ["docs/**", "node_modules/**"] },
+
   js.configs.recommended,
 
-  // Сам конфіг (Node, CommonJS): прибирає помилки 'require'/'module' is not defined
+  // Сам конфіг (Node, CommonJS)
   {
     files: ["eslint.config.js"],
     languageOptions: {
@@ -22,8 +25,6 @@ module.exports = [
       globals: { ...globals.browser, ...globals.node },
     },
     rules: {
-      // Невикористані змінні/функції (TYPE_NAMES, validateInput) стають попередженням,
-      // а не помилкою, тож CI не падає
       "no-unused-vars": "warn",
     },
   },

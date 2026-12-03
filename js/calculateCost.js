@@ -22,7 +22,7 @@ const isPositiveInt = (n) => Number.isInteger(n) && n >= 1;
  * @param {string} city Назва міста з бази даних, наприклад "Лісабон".
  * @param {string} [type] Тип місць. Якщо не передано, повертає всі місця міста.
  * @param {object} [data] База даних (за замовчуванням DATA).
- * @returns {Array<{name:string, type:string, ticket:boolean, price_econ:number, price_comf:number, rating:number}>}
+ * @returns {Array<object>} Місця з полями name, type, ticket, price_econ, price_comf, rating.
  * @throws {Error} Якщо міста або типу немає в базі.
  */
 function filterPlacesByType(city, type, data = DATA) {
@@ -41,12 +41,16 @@ function filterPlacesByType(city, type, data = DATA) {
  * Рахує вартість подорожі й порівнює її з бюджетом.
  * Формула: проживання = (житло + їжа + транспорт) × coef міста × дні × особи;
  * місця = сума цін обраних місць × особи; різниця = бюджет − разом.
- * @param {{city:string, days:number, people:number, level:'economy'|'comfort',
- *          selectedPlaces?:string[], budget:number}} params
+ * @param {object} params Параметри розрахунку.
+ * @param {string} params.city Назва міста.
+ * @param {number} params.days Кількість днів.
+ * @param {number} params.people Кількість осіб.
+ * @param {string} params.level Рівень комфорту: "economy" або "comfort".
+ * @param {string[]} [params.selectedPlaces] Назви обраних місць.
+ * @param {number} params.budget Бюджет в EUR.
  * @param {object} [data] База даних (за замовчуванням DATA).
- * @returns {{livingCost:number, placesCost:number, total:number,
- *            enough:boolean, difference:number}} Усі суми в EUR. `difference` — залишок,
- *            якщо бюджету вистачає, або нестача, якщо ні.
+ * @returns {object} Результат: livingCost, placesCost, total (усі суми в EUR),
+ *   enough (чи вистачає бюджету) і difference (залишок, якщо вистачає, або нестача, якщо ні).
  * @throws {Error} Якщо параметри некоректні (місто, рівень, дні, особи, бюджет, місця).
  * @example
  * calculateCost({ city: "Лісабон", days: 3, people: 1, level: "economy",
@@ -117,11 +121,15 @@ function calculateCost(params, data = DATA) {
  *  • `types` не передано або порожній масив: фільтра немає, беруться всі типи.
  *  • Невідомий тип, місто, рівень або некоректна кількість днів: зрозуміла помилка.
  *
- * @param {{city:string, days:number, level?:'economy'|'comfort', types?:string[]}} params
- *   `level` потрібен лише для порівняння цін при однакових рейтингах (за замовчуванням economy).
+ * @param {object} params Параметри маршруту.
+ * @param {string} params.city Назва міста.
+ * @param {number} params.days Кількість днів.
+ * @param {string} [params.level] Рівень комфорту: "economy" або "comfort". Потрібен лише для
+ *   порівняння цін при однакових рейтингах (за замовчуванням economy).
+ * @param {string[]} [params.types] Типи місць: "culture", "active", "food".
  * @param {object} [data] База даних (за замовчуванням DATA).
- * @returns {{days: Array<{day:number, places:Array<object>}>, placeNames:string[],
- *            freeDays:number, skipped:number}}
+ * @returns {object} Маршрут: days (масив днів з полями day і places), placeNames (назви обраних
+ *   місць), freeDays (кількість вільних днів) і skipped (скільки місць не поміщено в ліміт).
  * @throws {Error} Якщо параметри некоректні.
  * @example
  * buildItinerary({ city: "Рим", days: 3, types: ["culture", "food"] });
@@ -163,7 +171,7 @@ function buildItinerary(params, data = DATA) {
  * Рахує вартість для обох рівнів комфорту одразу.
  * @param {object} params Ті самі параметри, що й у calculateCost, але без `level`.
  * @param {object} [data] База даних (за замовчуванням DATA).
- * @returns {{economy: object, comfort: object}} Результати calculateCost для кожного рівня.
+ * @returns {object} Об'єкт з полями economy і comfort: результати calculateCost для кожного рівня.
  */
 function calculateBothLevels(params, data = DATA) {
   return {
