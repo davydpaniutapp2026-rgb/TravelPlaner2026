@@ -37,7 +37,7 @@
       </div>
 
       <section class="planner-card">
-        <form id="tripForm" class="planner-form">
+        <form id="tripForm" class="planner-form" novalidate>
           <div class="form-row row-three">
             <div class="field-group">
               <label for="citySelect" class="field-label">
@@ -161,7 +161,6 @@
 
           <div class="vacation-type-section">
             <div class="type-pills" role="group" aria-label="Тип відпочинку">
-  <!-- Культура -->
   <label class="type-pill">
     <input type="checkbox" name="vacationType" value="culture" />
     <span>
@@ -172,7 +171,6 @@
     </span>
   </label>
 
-  <!-- Активний -->
   <label class="type-pill">
     <input type="checkbox" name="vacationType" value="active" />
     <span>
@@ -183,7 +181,6 @@
     </span>
   </label>
 
-  <!-- Гастрономія -->
   <label class="type-pill">
     <input type="checkbox" name="vacationType" value="food" />
     <span>
@@ -210,7 +207,6 @@
     </main>
   </div>
 
-  <!-- Прихований блок результатів: вартість та маршрут -->
 <section id="resultSection" class="result-card hidden" aria-live="polite">
   
   <!-- Блок витрат -->
@@ -275,10 +271,14 @@
     <span><span id="balanceLabel">Залишок бюджету:</span> <span id="remainingBudget">ціна Валюта</span></span>
   </div>
 
-  <!-- Маршрут -->
+  <div class="save-row">
+    <button type="button" id="savePlanBtn" class="btn-submit">Зберегти план</button>
+    <span id="saveStatus" class="save-status" role="status"></span>
+  </div>
+
+
   <div class="itinerary-section">
     <div class="itinerary-header">
-      <!-- Стилізована іконка книги/маршруту -->
       <svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
         <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
@@ -286,14 +286,18 @@
       <h2>Маршрут</h2>
     </div>
 
-    <div id="itineraryList" class="itinerary-list">
-      <!-- Картки днів генеруватимуться динамічно через JS -->
-    </div>
+    <div id="itineraryList" class="itinerary-list"></div>
   </div>
+</section>
+
+<section id="savedPlansSection" class="result-card" aria-labelledby="savedPlansTitle">
+  <h2 id="savedPlansTitle" class="saved-title">Збережені плани</h2>
+  <div id="savedPlansList" class="saved-list"></div>
 </section>
 
   <script src="js/data.js"></script>
   <script src="js/calculateCost.js"></script>
+  <script src="js/storage.js"></script>
   <script src="js/validateInput.js"></script>
   <script src="js/script.js"></script>
 </body>
