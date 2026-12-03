@@ -3,7 +3,6 @@ const CURRENCY_RATES = {
   USD: { rate: 1.08, symbol: "$" },
   UAH: { rate: 45, symbol: "₴" },
 };
-const TYPE_NAMES = { culture: "Культура", active: "Активний", food: "Гастрономія" };
 
 const STORAGE_KEY = "travelPlannerState";
 const FAVORITES_KEY = "travelPlannerFavorites";
@@ -140,8 +139,8 @@ document.addEventListener("DOMContentLoaded", () => {
   tripForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    if (typeof validateInput === "function") {
-      const validation = validation();
+    if (typeof window.validateInput === "function") {
+      const validation = window.validateInput();
       if (!validation.valid) {
         validation.firstInvalid.focus();
         return;
@@ -230,7 +229,6 @@ document.addEventListener("DOMContentLoaded", () => {
       remainingBudget.textContent = `-${formatMoney(calc.difference, currency)}`;
     }
 
-    
     const itineraryList = document.getElementById("itineraryList");
     itineraryList.innerHTML = "";
     const favorites = getFavorites();
@@ -247,21 +245,21 @@ document.addEventListener("DOMContentLoaded", () => {
       const placesHtml =
         dayPlaces.length > 0
           ? dayPlaces
-            .map(
-              (p) =>
-                `<p><strong>${p.name}</strong> (${p.type}, ★ ${p.rating})</p>`
-            )
-            .join("")
+              .map(
+                (p) =>
+                  `<p><strong>${p.name}</strong> (${p.type}, ★ ${p.rating})</p>`
+              )
+              .join("")
           : "<p>Вільний день для прогулянок містом</p>";
 
       const pricesHtml =
         dayPlaces.length > 0
           ? dayPlaces
-            .map(
-              (p) =>
-                `<span class="price-badge">${p[priceKey] === 0 ? "Безкоштовно" : formatMoney(p[priceKey] * people, currency)}</span>`
-            )
-            .join("")
+              .map(
+                (p) =>
+                  `<span class="price-badge">${p[priceKey] === 0 ? "Безкоштовно" : formatMoney(p[priceKey] * people, currency)}</span>`
+              )
+              .join("")
           : `<span class="price-badge">0 ${CURRENCY_RATES[currency].symbol}</span>`;
 
       const primaryName = dayPlaces[0] ? dayPlaces[0].name : `${city} — День ${day}`;
@@ -291,7 +289,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     currentPlan = {
-      city, days, people, level, currency,
+      city,
+      days,
+      people,
+      level,
+      currency,
       budget: rawBudget,
       types: selectedTypes,
       total: calc.total,
