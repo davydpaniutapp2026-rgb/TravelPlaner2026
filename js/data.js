@@ -18,8 +18,9 @@ const TRAVEL_DATA = {
   },
   "cities": {
     "Лісабон": {
-      "coef": 1,
-      "places": [
+    country: "Португалія",
+    coef: 1,
+    places: [
         { "name": "Башта Белен", "type": "culture", "ticket": true, "price_econ": 15, "price_comf": 29, "rating": 4.5 },
         { "name": "Монастир Жеронімуш", "type": "culture", "ticket": true, "price_econ": 18, "price_comf": 31, "rating": 4.4 },
         { "name": "Замок Св. Георгія", "type": "culture", "ticket": true, "price_econ": 17, "price_comf": 23, "rating": 4.5 },
@@ -32,6 +33,7 @@ const TRAVEL_DATA = {
       ]
     },
     "Барселона": {
+    country: "Іспанія",
       "coef": 1.2,
       "places": [
         { "name": "Храм Святого Сімейства", "type": "culture", "ticket": true, "price_econ": 26, "price_comf": 40, "rating": 4.8 },
@@ -50,6 +52,7 @@ const TRAVEL_DATA = {
       ]
     },
     "Рим": {
+    country: "Італія",
       "coef": 1.1,
       "places": [
         { "name": "Колізей", "type": "culture", "ticket": true, "price_econ": 18, "price_comf": 24, "rating": 4.8 },
@@ -66,6 +69,7 @@ const TRAVEL_DATA = {
       ]
     },
     "Париж": {
+    country: "Франція",
       "coef": 1.3,
       "places": [
         { "name": "Ейфелева вежа", "type": "culture", "ticket": true, "price_econ": 14.8, "price_comf": 36.7, "rating": 4.7 },
@@ -84,6 +88,7 @@ const TRAVEL_DATA = {
       ]
     },
     "Стамбул": {
+    country: "Туреччина",
       "coef": 0.75,
       "places": [
         { "name": "Софійський собор", "type": "culture", "ticket": true, "price_econ": 29, "price_comf": 32.5, "rating": 4.8 },
@@ -100,6 +105,7 @@ const TRAVEL_DATA = {
       ]
     },
     "Будапешт": {
+    country: "Угорщина",
       "coef": 0.8,
       "places": [
         { "name": "Будинок парламенту", "type": "culture", "ticket": true, "price_econ": 38, "price_comf": 60, "rating": 4.8 },
@@ -116,7 +122,8 @@ const TRAVEL_DATA = {
         { "name": "Острів Маргарити", "type": "active", "ticket": false, "price_econ": 0, "price_comf": 0, "rating": 4.7 }
       ]
     },
-    "Відень": {
+   "Відень": {
+    country: "Австрія",
       "coef": 1.3,
       "places": [
         { "name": "Палац Шенбрунн", "type": "culture", "ticket": true, "price_econ": 30, "price_comf": 42, "rating": 4.7 },
@@ -134,6 +141,7 @@ const TRAVEL_DATA = {
       ]
     },
     "Амстердам": {
+    country: "Нідерланди",
       "coef": 1.4,
       "places": [
         { "name": "Рейксмузеум", "type": "culture", "ticket": true, "price_econ": 27, "price_comf": 27, "rating": 4.7 },

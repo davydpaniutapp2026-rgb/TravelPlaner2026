@@ -77,7 +77,7 @@ test("6. Некоректні дані: 0 днів", () => {
 
 // ---------- Валідація ----------
 test("Невідоме місто", () =>
-  assert.throws(() => calculateCost({ city: "Рим", days: 1, people: 1, level: "economy", budget: 100 }), /Невідоме місто/));
+   assert.throws(() => calculateCost({ city: "Мадрид", days: 1, people: 1, level: "economy", budget: 100 }), /Невідоме місто/));
 test("«base» не є містом", () =>
   assert.throws(() => calculateCost({ city: "base", days: 1, people: 1, level: "economy", budget: 100 }), /Невідоме місто/));
 test("Невідомий level", () =>
