@@ -119,3 +119,50 @@ test("бюджет, перерахований з іншої валюти, що 
   const r = calculateCost({ city: "Барселона", days: 3, people: 3, level: "economy", budget: usd / rate });
   assert.equal(r.enough, true);
 });
+
+// ---------- Додаткові крайові випадки розрахунку (власна база, не залежить від data.js) ----------
+// Проживання: 20 + 25 + 10 = 55 за день на особу (economy), coef = 1.
+const edgeData = {
+  base: { economy: [20, 25, 10], comfort: [40, 45, 20] },
+  cities: {
+    Тест: {
+      country: "—",
+      coef: 1,
+      places: [
+        { name: "Парк", type: "culture", ticket: false, price_econ: 0, price_comf: 0, rating: 4.5 },
+        { name: "Музей", type: "culture", ticket: true, price_econ: 10, price_comf: 15, rating: 4.7 },
+      ],
+    },
+  },
+};
+
+test("нульовий бюджет: не вистачає, нестача дорівнює повній вартості", () => {
+  const r = calculateCost({ city: "Тест", days: 1, people: 1, level: "economy", budget: 0 }, edgeData);
+  assert.equal(r.total, 55);
+  assert.equal(r.enough, false);
+  assert.equal(r.difference, 55);
+});
+
+test("безкоштовне місце не збільшує вартість: бюджет = проживання, вистачає", () => {
+  const r = calculateCost(
+    { city: "Тест", days: 1, people: 2, level: "economy", selectedPlaces: ["Парк"], budget: 110 },
+    edgeData
+  );
+  assert.equal(r.placesCost, 0);
+  assert.equal(r.total, 110);
+  assert.equal(r.enough, true);
+  assert.equal(r.difference, 0);
+});
+
+test("платне місце множиться на кількість осіб: бюджет = вартість, залишок 0", () => {
+  // 55 × 3 особи = 165 за проживання + 10 × 3 особи = 30 за музей = 195
+  const r = calculateCost(
+    { city: "Тест", days: 1, people: 3, level: "economy", selectedPlaces: ["Музей"], budget: 195 },
+    edgeData
+  );
+  assert.equal(r.livingCost, 165);
+  assert.equal(r.placesCost, 30);
+  assert.equal(r.total, 195);
+  assert.equal(r.enough, true);
+  assert.equal(r.difference, 0);
+});
