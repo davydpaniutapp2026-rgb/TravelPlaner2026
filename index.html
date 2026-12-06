@@ -6,32 +6,44 @@
   <title>TravelPlanner — Плануйте свою подорож</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lora:wght@500;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="page-wrapper">
-    <header class="navbar">
-      <a href="#" class="brand">
+<body data-view="home">
+
+  <header class="navbar">
+    <a href="#home" class="brand">
+      <span class="brand-mark">
         <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
         </svg>
-        <span>TravelPlanner</span>
-      </a>
+      </span>
+      <span>TravelPlanner</span>
+    </a>
 
-      <nav class="nav-links">
-        <a href="#" class="nav-link active">Головна</a>
-        <a href="#" class="nav-link">Місця</a>
-      </nav>
-    </header>
+    <nav class="nav-links" aria-label="Основна навігація">
+      <a href="#planner" class="nav-link" data-view="planner">Головна</a>
+      <a href="#places" class="nav-link" data-view="places">Місця</a>
+      <a href="#plans" class="nav-link" data-view="plans">Плани</a>
+    </nav>
+  </header>
 
+  <!-- ============ ЛЕНДИНГ ============ -->
+  <section id="view-home" class="view home-hero">
+    <h1 class="home-title">Your next adventure starts here</h1>
+    <p class="home-subtitle">Discover new places, plan unforgettable trips and make every journey special</p>
+    <a href="#planner" class="btn-glass">Start the journey</a>
+  </section>
+
+  <!-- ============ ПЛАНУВАЛЬНИК ============ -->
+  <section id="view-planner" class="view hidden">
     <main class="main-content">
       <div class="hero-header">
         <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
         </svg>
         <div>
-          <h1 class="hero-title">Плануйте свою подорож</h1>
+          <h2 class="hero-title">Плануйте свою подорож</h2>
           <p class="hero-subtitle">Оберіть параметри, щоб знайти ідеальну подорож</p>
         </div>
       </div>
@@ -41,7 +53,7 @@
           <div class="form-row row-three">
             <div class="field-group">
               <label for="citySelect" class="field-label">
-                <svg class="label-icon" viewBox="0 0 24 24" fill="currentColor">
+                <svg class="label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/>
                 </svg>
                 <span>Місто</span>
@@ -55,7 +67,7 @@
 
             <div class="field-group">
               <label for="daysSelect" class="field-label">
-                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                   <line x1="16" y1="2" x2="16" y2="6"></line>
                   <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -79,29 +91,20 @@
 
             <div class="field-group">
               <label for="budgetInput" class="field-label">
-                <svg class="label-icon" viewBox="0 0 24 24" fill="currentColor">
+                <svg class="label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M21 7H5a2 2 0 0 1 0-4h14v2H5v.01h16V7zm0 2H3a1 1 0 0 0-1 1v9a2 2 0 0 0 2 2h17a1 1 0 0 0 1-1v-10a1 1 0 0 0-1-1zm-3 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
                 </svg>
                 <span>Бюджет</span>
               </label>
-              <input
-                type="number"
-                id="budgetInput"
-                name="budget"
-                class="pill-control"
-                placeholder="Вкажіть бюджет"
-                min="1"
-                step="any"
-                required
-              />
+              <input type="number" id="budgetInput" name="budget" class="pill-control"
+                     placeholder="Вкажіть бюджет" min="1" step="any" required />
             </div>
           </div>
 
           <div class="form-row row-three">
-            <!-- Осіб (1-10) -->
             <div class="field-group">
               <label for="peopleSelect" class="field-label">
-                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
                 </svg>
@@ -126,14 +129,15 @@
 
             <div class="field-group">
               <label for="levelSelect" class="field-label">
-                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                 </svg>
-                <span>Комфорт</span>
+                <span>Клас подорожі</span>
               </label>
               <div class="select-wrapper">
                 <select id="levelSelect" name="level" class="pill-control" required>
-                  <option value="economy" selected>Економ</option>
+                  <option value="" disabled selected>Виберіть клас</option>
+                  <option value="economy">Економ</option>
                   <option value="comfort">Комфорт</option>
                 </select>
               </div>
@@ -141,7 +145,7 @@
 
             <div class="field-group">
               <label for="currencySelect" class="field-label">
-                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <line x1="12" y1="1" x2="12" y2="23"></line>
                   <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
                 </svg>
@@ -149,9 +153,10 @@
               </label>
               <div class="select-wrapper">
                 <select id="currencySelect" name="currency" class="pill-control" required>
-                  <option value="EUR" selected>EUR (€)</option>
-                  <option value="USD">USD ($)</option>
-                  <option value="UAH">UAH (₴)</option>
+                  <option value="" disabled selected>Оберіть валюту</option>
+                  <option value="EUR">€ EUR</option>
+                  <option value="USD">$ USD</option>
+                  <option value="UAH">₴ UAH</option>
                 </select>
               </div>
             </div>
@@ -160,145 +165,169 @@
           <hr class="divider" />
 
           <div class="vacation-type-section">
+            <p class="section-caption">Тип відпочинку</p>
             <div class="type-pills" role="group" aria-label="Тип відпочинку">
-  <label class="type-pill">
-    <input type="checkbox" name="vacationType" value="culture" />
-    <span>
-      <svg class="pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2 2 7v2h20V7L12 2zm-7 9v7H3v2h18v-2h-2v-7h-2v7h-4v-7h-2v7H7v-7H5z"/>
-      </svg>
-      Культура
-    </span>
-  </label>
-
-  <label class="type-pill">
-    <input type="checkbox" name="vacationType" value="active" />
-    <span>
-      <svg class="pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9 1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/>
-      </svg>
-      Активний
-    </span>
-  </label>
-
-  <label class="type-pill">
-    <input type="checkbox" name="vacationType" value="food" />
-    <span>
-      <svg class="pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
-      </svg>
-      Гастрономія
-    </span>
-  </label>
-</div>
+              <label class="type-pill">
+                <input type="checkbox" name="vacationType" value="culture" />
+                <span>
+                  <svg class="pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 7v2h20V7L12 2zm-7 9v7H3v2h18v-2h-2v-7h-2v7h-4v-7h-2v7H7v-7H5z"/></svg>
+                  Культура
+                </span>
+              </label>
+              <label class="type-pill">
+                <input type="checkbox" name="vacationType" value="active" />
+                <span>
+                  <svg class="pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9 1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>
+                  Активний
+                </span>
+              </label>
+              <label class="type-pill">
+                <input type="checkbox" name="vacationType" value="food" />
+                <span>
+                  <svg class="pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+                  Гастрономія
+                </span>
+              </label>
+            </div>
           </div>
 
           <div class="submit-wrapper">
             <button type="submit" class="btn-submit">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <span>Створити план</span>
+              <span>Скласти план</span>
             </button>
           </div>
         </form>
       </section>
+
+      <!-- Результат -->
+      <section id="resultSection" class="result-card hidden" aria-live="polite">
+        <div class="cost-list">
+          <div class="cost-row">
+            <div class="cost-label">
+              <svg class="cost-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>
+              <span>Проживання</span>
+            </div>
+            <span class="price-badge" id="accommodationCost">Ціна Валюта</span>
+          </div>
+
+          <div class="cost-row">
+            <div class="cost-label">
+              <svg class="cost-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+              <span>Їжа</span>
+            </div>
+            <span class="price-badge" id="foodCost">Ціна Валюта</span>
+          </div>
+
+          <div class="cost-row">
+            <div class="cost-label">
+              <svg class="cost-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 6c0-1.5 2.5-2 7-2s7 .5 7 2v5H5V6z"/></svg>
+              <span>Транспорт</span>
+            </div>
+            <span class="price-badge" id="transportCost">Ціна Валюта</span>
+          </div>
+
+          <div class="cost-row">
+            <div class="cost-label">
+              <svg class="cost-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 10V6a2 2 0 0 0-2-2H4c-1.1 0-1.99.9-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/></svg>
+              <span>Квитки</span>
+            </div>
+            <span class="price-badge" id="ticketsCost">Ціна Валюта</span>
+          </div>
+
+          <div class="cost-row">
+            <div class="cost-label">
+              <svg class="cost-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 2v20c-5.07-.5-9-4.79-9-10s3.93-9.5 9-10zm2.03 0v8.99H22c-.47-4.74-4.27-8.5-8.97-8.99zm0 11.01V22c4.7-.47 8.5-4.25 8.97-8.99h-8.97z"/></svg>
+              <span>Разом</span>
+            </div>
+            <span class="price-badge" id="totalCost">Ціна Валюта</span>
+          </div>
+        </div>
+
+        <div class="level-compare" id="levelCompare"></div>
+
+        <div class="balance-bar" id="balanceBar">
+          <svg class="balance-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21 7H5a2 2 0 0 1 0-4h14v2H5v.01h16V7zm0 2H3a1 1 0 0 0-1 1v9a2 2 0 0 0 2 2h17a1 1 0 0 0 1-1v-10a1 1 0 0 0-1-1zm-3 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+          </svg>
+          <span><span id="balanceLabel">Залишок бюджету:</span> <span id="remainingBudget">ціна Валюта</span></span>
+        </div>
+
+        <div class="save-row">
+          <button type="button" id="savePlanBtn" class="btn-submit">Зберегти план</button>
+          <span id="saveStatus" class="save-status" role="status"></span>
+        </div>
+
+        <div class="itinerary-section">
+          <div class="itinerary-header">
+            <svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <h2>Маршрут</h2>
+          </div>
+          <div id="itineraryList" class="itinerary-list"></div>
+        </div>
+      </section>
     </main>
-  </div>
+  </section>
 
-<section id="resultSection" class="result-card hidden" aria-live="polite">
-  
-  <!-- Блок витрат -->
-  <div class="cost-list">
-    <div class="cost-row">
-      <div class="cost-label">
-        <svg class="cost-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/>
+  <!-- ============ МІСЦЯ ============ -->
+  <section id="view-places" class="view hidden">
+    <main class="places-stage" id="placesRoot" aria-live="polite"></main>
+  </section>
+
+  <!-- ============ МОЇ ПЛАНИ ============ -->
+  <section id="view-plans" class="view hidden">
+    <main class="main-content">
+      <div class="hero-header">
+        <svg class="pin-icon bookmark-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/>
         </svg>
-        <span>Проживання</span>
+        <h2 class="hero-title" id="savedPlansTitle">Мої плани</h2>
       </div>
-      <span class="price-badge" id="accommodationCost">Ціна Валюта</span>
-    </div>
 
-    <div class="cost-row">
-      <div class="cost-label">
-        <svg class="cost-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
-        </svg>
-        <span>Їжа</span>
-      </div>
-      <span class="price-badge" id="foodCost">Ціна Валюта</span>
-    </div>
+      <section id="savedPlansSection" class="plans-card" aria-labelledby="savedPlansTitle">
+        <div id="savedPlansList" class="saved-list"></div>
 
-    <div class="cost-row">
-      <div class="cost-label">
-        <svg class="cost-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 6c0-1.5 2.5-2 7-2s7 .5 7 2v5H5V6z"/>
-        </svg>
-        <span>Транспорт</span>
-      </div>
-      <span class="price-badge" id="transportCost">Ціна Валюта</span>
-    </div>
+        <!-- Порожній стан: ховається, щойно в списку з'являється хоч один план -->
+        <div class="plans-empty">
+          <svg viewBox="0 0 480 300" class="plans-empty__art" role="img" aria-label="Карта з маршрутом і літаком">
+            <ellipse cx="130" cy="108" rx="55" ry="22" fill="#cfe9e0"/>
+            <ellipse cx="365" cy="150" rx="48" ry="19" fill="#cfe9e0"/>
+            <path d="M60 235 L145 175 L245 215 L340 170 L425 215 L395 275 L270 295 L90 275 Z" fill="#b9dccd" stroke="#4a8d78" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M245 215 L245 292" stroke="#4a8d78" stroke-width="2" opacity=".5"/>
+            <path d="M150 215 C200 245 235 250 270 225 S350 205 372 240" fill="none" stroke="#1b4d40" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>
+            <path d="M150 215 C145 200 150 190 150 190 C150 190 155 200 150 215z" fill="none"/>
+            <g fill="#1b4d40"><path d="M150 232c-14-16-20-26-20-36a20 20 0 0 1 40 0c0 10-6 20-20 36z"/><path d="M372 250c-14-16-20-26-20-36a20 20 0 0 1 40 0c0 10-6 20-20 36z"/></g>
+            <circle cx="150" cy="196" r="7" fill="#fff"/><circle cx="372" cy="214" r="7" fill="#fff"/>
+            <path d="M245 195 C240 150 262 115 330 98" fill="none" stroke="#1b4d40" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>
+            <g transform="translate(330 98) rotate(-28) scale(3.1) translate(-12 -12)" fill="#1b4d40"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/></g>
+          </svg>
+          <h3>У вас ще немає збережених планів</h3>
+          <p>Створіть свій перший план подорожі, щоб зберегти його тут</p>
+        </div>
 
-    <div class="cost-row">
-      <div class="cost-label">
-        <svg class="cost-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M22 10V6a2 2 0 0 0-2-2H4c-1.1 0-1.99.9-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/>
-        </svg>
-        <span>Квитки</span>
-      </div>
-      <span class="price-badge" id="ticketsCost">Ціна Валюта</span>
-    </div>
-
-    <div class="cost-row">
-      <div class="cost-label">
-        <svg class="cost-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 10h3l-4 4-4-4h3V7h2v5z"/>
-        </svg>
-        <span>Разом</span>
-      </div>
-      <span class="price-badge" id="totalCost">Ціна Валюта</span>
-    </div>
-  </div>
-
-  <div class="level-compare" id="levelCompare"></div>
-
-  <div class="balance-bar" id="balanceBar">
-    <svg class="balance-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M21 7H5a2 2 0 0 1 0-4h14v2H5v.01h16V7zm0 2H3a1 1 0 0 0-1 1v9a2 2 0 0 0 2 2h17a1 1 0 0 0 1-1v-10a1 1 0 0 0-1-1zm-3 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
-    </svg>
-    <span><span id="balanceLabel">Залишок бюджету:</span> <span id="remainingBudget">ціна Валюта</span></span>
-  </div>
-
-  <div class="save-row">
-    <button type="button" id="savePlanBtn" class="btn-submit">Зберегти план</button>
-    <span id="saveStatus" class="save-status" role="status"></span>
-  </div>
-
-
-  <div class="itinerary-section">
-    <div class="itinerary-header">
-      <svg class="map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-      </svg>
-      <h2>Маршрут</h2>
-    </div>
-
-    <div id="itineraryList" class="itinerary-list"></div>
-  </div>
-</section>
-
-<section id="savedPlansSection" class="result-card" aria-labelledby="savedPlansTitle">
-  <h2 id="savedPlansTitle" class="saved-title">Збережені плани</h2>
-  <div id="savedPlansList" class="saved-list"></div>
-</section>
+        <div class="plans-actions">
+          <a href="#planner" class="btn-submit">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Створити план</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </section>
 
   <script src="js/data.js"></script>
+  <script src="js/images.js"></script>
   <script src="js/calculateCost.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/validateInput.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/places.js"></script>
 </body>
 </html>
