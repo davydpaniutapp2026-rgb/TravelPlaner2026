@@ -7,6 +7,29 @@ const CURRENCY_RATES = {
 const STORAGE_KEY = "travelPlannerState";
 const FAVORITES_KEY = "travelPlannerFavorites";
 
+const TYPE_LABELS = { culture: "Культура", active: "Активний", food: "Гастрономія" };
+const TICKET_ICON =
+  '<svg class="badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 10V6a2 2 0 0 0-2-2H4c-1.1 0-1.99.9-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2z"/></svg>';
+const STAR_ICON =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+function plural(n, forms) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return forms[0];
+  if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return forms[1];
+  return forms[2];
+}
+
+// Скільки місць було в плані (так само, як у submit: до days*2 місць обраних типів)
+function countPlanPlaces(plan) {
+  const data = window.TRAVEL_DATA;
+  const r = plan.result && typeof plan.result === "object" ? plan.result : {};
+  const city = data && data.cities && data.cities[plan.city];
+  if (!city || !Array.isArray(r.types)) return 0;
+  const matching = city.places.filter((p) => r.types.includes(p.type)).length;
+  return Math.min(matching, Number(plan.days) * 2);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const citySelect = document.getElementById("citySelect");
   const daysSelect = document.getElementById("daysSelect");
@@ -25,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
   Object.entries(data.cities).forEach(([cityName, cityInfo]) => {
     const option = document.createElement("option");
     option.value = cityName;
-    option.textContent = cityInfo.country ? `${cityName} (${cityInfo.country})` : cityName;
+    option.textContent = cityName;
     citySelect.appendChild(option);
   });
 
@@ -244,12 +267,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const placesHtml =
         dayPlaces.length > 0
-          ? dayPlaces
-              .map(
-                (p) =>
-                  `<p><strong>${p.name}</strong> (${p.type}, ★ ${p.rating})</p>`
-              )
-              .join("")
+          ? `<ul>${dayPlaces
+              .map((p) => `<li>${p.name} <small>(${TYPE_LABELS[p.type] || p.type})</small></li>`)
+              .join("")}</ul>`
           : "<p>Вільний день для прогулянок містом</p>";
 
       const pricesHtml =
@@ -257,16 +277,25 @@ document.addEventListener("DOMContentLoaded", () => {
           ? dayPlaces
               .map(
                 (p) =>
-                  `<span class="price-badge">${p[priceKey] === 0 ? "Безкоштовно" : formatMoney(p[priceKey] * people, currency)}</span>`
+                  `<span class="price-badge">${TICKET_ICON}${p[priceKey] === 0 ? "Безкоштовно" : formatMoney(p[priceKey] * people, currency)}</span>`
               )
               .join("")
-          : `<span class="price-badge">0 ${CURRENCY_RATES[currency].symbol}</span>`;
+          : `<span class="price-badge">${TICKET_ICON}0 ${CURRENCY_RATES[currency].symbol}</span>`;
+
+      const dayRating =
+        dayPlaces.length > 0
+          ? (Math.round((dayPlaces.reduce((sum, p) => sum + p.rating, 0) / dayPlaces.length) * 10 + 1e-9) / 10).toFixed(1)
+          : "";
+
+      const thumbSrc =
+        dayPlaces[0] && window.TravelImages ? window.TravelImages.placeImage(city, dayPlaces[0]) : "";
+      const thumbHtml = thumbSrc ? `<img src="${thumbSrc}" alt="" onerror="this.remove()">` : "";
 
       const primaryName = dayPlaces[0] ? dayPlaces[0].name : `${city} — День ${day}`;
       const isFav = favorites.includes(primaryName);
 
       dayCard.innerHTML = `
-        <div class="day-thumb" aria-hidden="true"></div>
+        <div class="day-thumb" aria-hidden="true">${thumbHtml}</div>
         <div class="day-body">
           <span class="day-badge">День ${day}</span>
           ${placesHtml}
@@ -274,7 +303,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="day-right">
           ${pricesHtml}
           <button type="button" class="star-btn ${isFav ? "active" : ""}" title="Додати в улюблене" aria-label="Улюблене">
-            ★
+            ${STAR_ICON}${dayRating ? `<span>${dayRating}</span>` : ""}
           </button>
         </div>
       `;
@@ -332,25 +361,49 @@ function renderSavedPlans() {
     const item = document.createElement("div");
     item.className = "saved-plan";
 
+    const banner = document.createElement("div");
+    banner.className = "saved-plan__img";
+    if (window.TravelImages && plan.city) {
+      const img = document.createElement("img");
+      img.src = window.TravelImages.cityImage(plan.city);
+      img.alt = "";
+      img.addEventListener("error", () => img.remove());
+      banner.appendChild(img);
+    }
+    item.appendChild(banner);
+
+    const body = document.createElement("div");
+    body.className = "saved-plan__body";
+
     const title = document.createElement("strong");
+    title.className = "saved-plan__title";
     title.textContent = plan.city ? String(plan.city) : "План без назви";
-    item.appendChild(title);
+    body.appendChild(title);
 
     const symbol = (CURRENCY_RATES[r.currency] || CURRENCY_RATES.EUR).symbol;
-    const details = [];
-    if (plan.days) details.push(`${plan.days} дн.`);
-    if (plan.budget) details.push(`бюджет ${plan.budget} ${symbol}`);
-    const meta = document.createElement("span");
+    const parts = [];
+    if (plan.days) parts.push(`${plan.days} ${plural(Number(plan.days), ["день", "дні", "днів"])}`);
+    const placesCount = countPlanPlaces(plan);
+    if (placesCount) parts.push(`${placesCount} ${plural(placesCount, ["місце", "місця", "місць"])}`);
+    if (plan.budget) parts.push(`бюджет ${plan.budget} ${symbol}`);
+    const meta = document.createElement("div");
     meta.className = "saved-plan__meta";
-    meta.textContent = details.join(", ");
-    item.appendChild(meta);
+    parts.forEach((text) => {
+      const chip = document.createElement("span");
+      chip.textContent = text;
+      meta.appendChild(chip);
+    });
+    body.appendChild(meta);
+
+    const actions = document.createElement("div");
+    actions.className = "saved-plan__actions";
 
     const loadBtn = document.createElement("button");
     loadBtn.type = "button";
     loadBtn.className = "saved-plan__btn";
     loadBtn.textContent = "Завантажити";
     loadBtn.addEventListener("click", () => loadPlanIntoForm(plan));
-    item.appendChild(loadBtn);
+    actions.appendChild(loadBtn);
 
     const delBtn = document.createElement("button");
     delBtn.type = "button";
@@ -360,7 +413,10 @@ function renderSavedPlans() {
       if (typeof window.deletePlan === "function") window.deletePlan(plan.id);
       renderSavedPlans();
     });
-    item.appendChild(delBtn);
+    actions.appendChild(delBtn);
+
+    body.appendChild(actions);
+    item.appendChild(body);
 
     list.appendChild(item);
   });
@@ -388,7 +444,8 @@ function loadPlanIntoForm(plan) {
   });
 
   const form = document.getElementById("tripForm");
-  if (form) form.requestSubmit();
+  if (location.hash !== "#planner") location.hash = "#planner";
+  if (form) setTimeout(() => form.requestSubmit(), 50);
 }
 
 document.addEventListener("DOMContentLoaded", renderSavedPlans);
